@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { 
   Shield, User, TrendingUp, Users, FileText, CreditCard, 
   AlertTriangle, FileUp, LogOut, Calendar, Moon, Sun, Bell, ShieldCheck,
-  Volume2, VolumeX
+  Volume2, VolumeX, Menu, X
 } from 'lucide-react';
 import api from '../api';
 import SidebarLink from './SidebarLink';
@@ -15,7 +15,13 @@ export default function DashboardLayout({ user, onLogout, theme, toggleTheme, ch
   const [showNotif, setShowNotif] = useState(false);
   const [notifFilter, setNotifFilter] = useState('all');
   const [soundEnabled, setSoundEnabled] = useState(sfx.enabled);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [location.pathname]);
 
   const handleToggleSound = () => {
     const newState = sfx.toggle();
@@ -128,12 +134,26 @@ export default function DashboardLayout({ user, onLogout, theme, toggleTheme, ch
   }, [user]);
 
   return (
-    <div style={{ display: 'flex', minHeight: '100vh' }}>
+    <div className="dashboard-shell">
+      {/* Mobile Sidebar Backdrop */}
+      <div
+        className={`sidebar-backdrop ${mobileMenuOpen ? 'open' : ''}`}
+        onClick={() => setMobileMenuOpen(false)}
+      />
+
       {/* Sidebar */}
-      <aside style={{ width: '260px', background: 'var(--bg-secondary)', borderRight: '1px solid var(--border-glass)', display: 'flex', flexDirection: 'column', padding: '24px 16px' }}>
+      <aside className={`dashboard-sidebar ${mobileMenuOpen ? 'open' : ''}`}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '40px', padding: '0 8px' }}>
           <Shield size={28} color="#6366f1" />
           <h1 style={{ fontSize: '1.4rem', fontWeight: '800', background: 'linear-gradient(135deg, #6366f1, #06b6d4)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>AuraGuard</h1>
+          <button
+            type="button"
+            className="sidebar-close-btn"
+            onClick={() => setMobileMenuOpen(false)}
+            aria-label="Close navigation menu"
+          >
+            <X size={20} />
+          </button>
         </div>
 
         {/* User Card */}
@@ -174,14 +194,22 @@ export default function DashboardLayout({ user, onLogout, theme, toggleTheme, ch
       </aside>
 
       {/* Main Panel */}
-      <main style={{ flex: '1', display: 'flex', flexDirection: 'column', minWidth: '0' }}>
-        <header style={{ height: '70px', borderBottom: '1px solid var(--border-glass)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 30px', background: 'var(--bg-secondary)' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-muted)' }}>
-            <Calendar size={16} />
-            <span style={{ fontSize: '0.9rem' }}>{new Date().toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</span>
+      <main className="dashboard-main">
+        <header className="dashboard-header">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'var(--text-muted)' }}>
+            <button
+              type="button"
+              className="mobile-menu-btn"
+              onClick={() => setMobileMenuOpen(true)}
+              aria-label="Open navigation menu"
+            >
+              <Menu size={20} />
+            </button>
+            <Calendar size={16} className="hide-mobile" />
+            <span className="hide-mobile" style={{ fontSize: '0.9rem' }}>{new Date().toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</span>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px', position: 'relative' }}>
-            <div className="badge badge-active">System Online</div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '14px', position: 'relative' }}>
+            <div className="badge badge-active hide-mobile">System Online</div>
 
             {/* Audio Effects Toggle */}
             <button 
@@ -218,7 +246,7 @@ export default function DashboardLayout({ user, onLogout, theme, toggleTheme, ch
             </div>
 
             {showNotif && (
-              <div className="glass-card animate-fade-in" style={{ position: 'absolute', top: '45px', right: '0', width: '340px', maxHeight: '420px', overflowY: 'auto', zIndex: 1100, padding: '16px', border: '1px solid var(--border-glass)', background: 'var(--bg-card)', transformOrigin: 'top right' }}>
+              <div className="glass-card animate-fade-in notif-drawer" style={{ position: 'absolute', top: '45px', right: '0', width: '340px', maxHeight: '420px', overflowY: 'auto', zIndex: 1100, padding: '16px', border: '1px solid var(--border-glass)', background: 'var(--bg-card)', transformOrigin: 'top right' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px', borderBottom: '1px solid var(--border-glass)', paddingBottom: '8px' }}>
                   <h4 style={{ fontSize: '0.9rem', fontWeight: '700', color: 'var(--text-main)', margin: 0 }}>System Notifications</h4>
                   <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>{notifications.length} alerts</span>
@@ -275,7 +303,7 @@ export default function DashboardLayout({ user, onLogout, theme, toggleTheme, ch
           </div>
         </header>
 
-        <div style={{ flex: '1', padding: '30px', overflowY: 'auto' }}>
+        <div className="dashboard-content">
           {children}
         </div>
       </main>

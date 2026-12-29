@@ -131,10 +131,10 @@ export default function ChatbotWidget({ user }) {
       {isOpen && (
         <div className="glass-card animate-fade-in" style={{
           position: 'fixed',
-          bottom: '90px',
-          right: '20px',
-          width: '390px',
-          height: '540px',
+          bottom: '84px',
+          right: '12px',
+          width: 'min(390px, calc(100vw - 24px))',
+          height: 'min(540px, calc(100vh - 110px))',
           padding: 0,
           display: 'flex',
           flexDirection: 'column',

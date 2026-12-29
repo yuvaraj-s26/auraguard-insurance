@@ -82,12 +82,12 @@ export default function PublicLandingPage({ theme, toggleTheme }) {
   return (
     <div style={{ background: 'var(--bg-primary)', color: 'var(--text-main)', minHeight: '100vh', fontFamily: "'Outfit', sans-serif" }}>
       {/* Public Header */}
-      <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '20px 40px', borderBottom: '1px solid var(--border-glass)', backdropFilter: 'blur(10px)', position: 'sticky', top: 0, zIndex: 100, background: 'var(--bg-glass)' }}>
+      <header className="landing-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '20px 40px', borderBottom: '1px solid var(--border-glass)', backdropFilter: 'blur(10px)', position: 'sticky', top: 0, zIndex: 100, background: 'var(--bg-glass)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           <span style={{ fontSize: '1.4rem', fontWeight: '800', background: 'linear-gradient(135deg, #4f46e5, #0891b2)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>AuraGuard</span>
         </div>
-        <nav style={{ display: 'flex', gap: '30px', fontSize: '0.95rem' }}>
+        <nav className="landing-nav" style={{ display: 'flex', gap: '30px', fontSize: '0.95rem' }}>
           <a href="#plans" style={{ color: 'var(--text-muted)', textDecoration: 'none', transition: '0.2s' }} onMouseEnter={e => e.target.style.color = 'var(--accent-primary)'} onMouseLeave={e => e.target.style.color = 'var(--text-muted)'}>Our Plans</a>
           <a href="#calculator" style={{ color: 'var(--text-muted)', textDecoration: 'none', transition: '0.2s' }} onMouseEnter={e => e.target.style.color = 'var(--accent-primary)'} onMouseLeave={e => e.target.style.color = 'var(--text-muted)'}>Quote Calculator</a>
           <a href="#features" style={{ color: 'var(--text-muted)', textDecoration: 'none', transition: '0.2s' }} onMouseEnter={e => e.target.style.color = 'var(--accent-primary)'} onMouseLeave={e => e.target.style.color = 'var(--text-muted)'}>Technology</a>
@@ -116,19 +116,19 @@ export default function PublicLandingPage({ theme, toggleTheme }) {
       </header>
 
       {/* Hero Section */}
-      <section style={{ padding: '80px 40px', maxWidth: '1200px', margin: '0 auto', display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '50px', alignItems: 'center' }}>
+      <section className="landing-section" style={{ padding: '80px 40px', maxWidth: '1200px', margin: '0 auto', display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '50px', alignItems: 'center' }}>
         <div>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 12px', background: 'rgba(99,102,241,0.1)', border: '1px solid rgba(99,102,241,0.2)', borderRadius: '20px', fontSize: '0.8rem', color: '#818cf8', fontWeight: '600', marginBottom: '25px' }}>
             <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#818cf8' }}></span>
             NEXT-GEN WEB INSURANCE
           </div>
-          <h1 style={{ fontSize: '3.2rem', fontWeight: '800', lineHeight: '1.15', marginBottom: '20px' }}>
+          <h1 className="landing-hero-title" style={{ fontSize: '3.2rem', fontWeight: '800', lineHeight: '1.15', marginBottom: '20px' }}>
             Securing Your Tomorrow, <span style={{ background: 'linear-gradient(135deg, #6366f1, #06b6d4)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Today.</span>
           </h1>
           <p style={{ color: 'var(--text-muted)', fontSize: '1.1rem', lineHeight: '1.6', marginBottom: '35px', maxWidth: '520px' }}>
             Experience paperless coverage with zero-latency verification. Backed by automated rules engine checks and cryptographic document cabinets to settle claims within hours.
           </p>
-          <div style={{ display: 'flex', gap: '20px' }}>
+          <div className="landing-hero-actions" style={{ display: 'flex', gap: '20px' }}>
             <button className="btn btn-primary" style={{ padding: '14px 28px', fontSize: '1rem', display: 'flex', alignItems: 'center', gap: '8px' }} onClick={() => navigate('/register')}>
               Get Instant Quote
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -283,7 +283,7 @@ export default function PublicLandingPage({ theme, toggleTheme }) {
       </section>
 
       {/* Interactive Premium Customizer Studio Sandbox */}
-      <section id="calculator" style={{ padding: '90px 40px', background: 'var(--bg-secondary)', borderTop: '1px solid var(--border-glass)', borderBottom: '1px solid var(--border-glass)', position: 'relative' }} className="ambient-glow-mesh">
+      <section id="calculator" style={{ padding: '90px 40px', background: 'var(--bg-secondary)', borderTop: '1px solid var(--border-glass)', borderBottom: '1px solid var(--border-glass)', position: 'relative' }} className="ambient-glow-mesh landing-section">
         <div style={{ maxWidth: '1100px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
           <div style={{ textAlign: 'center', marginBottom: '45px' }}>
             <span className="badge badge-glow" style={{ background: 'rgba(99, 102, 241, 0.15)', color: '#6366f1', border: '1px solid rgba(99, 102, 241, 0.3)', padding: '6px 16px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: '700' }}>
